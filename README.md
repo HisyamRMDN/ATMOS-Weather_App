@@ -3,7 +3,7 @@
 ![Atmos Weather App Mockup](./assets/images/atmos-mockup.png)
 
 <div align="center">
-<p><a href="https://hisyamarasy-tau.vercel.app/" target="_blank">Lihat demo langsung</a></p>
+<p><a href="https://weather-app-inky-gamma-s8d221ys9n.vercel.app/#/current-location" target="_blank">Lihat demo langsung</a></p>
 </div>
 
 Sebuah aplikasi web cuaca modern dan responsif yang menyajikan informasi cuaca secara real-time. Aplikasi ini memanfaatkan **OpenWeatherMap API** untuk menampilkan suhu saat ini, kondisi cuaca, grafik tren suhu 24 jam, kualitas udara, serta prakiraan cuaca per jam dan 5 hari ke depan untuk berbagai kota di seluruh dunia.
