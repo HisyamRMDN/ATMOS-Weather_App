@@ -2,7 +2,11 @@
 
 ![Atmos Weather App Mockup](./assets/images/atmos-mockup.png)
 
-Sebuah aplikasi web cuaca modern dan responsif dengan desain **Glassmorphic Dark Dashboard** yang menyajikan informasi cuaca secara real-time. Aplikasi ini memanfaatkan **OpenWeatherMap API** untuk menampilkan suhu saat ini, kondisi cuaca, grafik tren suhu 24 jam, kualitas udara, serta prakiraan cuaca per jam dan 5 hari ke depan untuk berbagai kota di seluruh dunia.
+<div align="center">
+<p><a href="https://hisyamarasy-tau.vercel.app/" target="_blank">Lihat demo langsung</a></p>
+</div>
+
+Sebuah aplikasi web cuaca modern dan responsif yang menyajikan informasi cuaca secara real-time. Aplikasi ini memanfaatkan **OpenWeatherMap API** untuk menampilkan suhu saat ini, kondisi cuaca, grafik tren suhu 24 jam, kualitas udara, serta prakiraan cuaca per jam dan 5 hari ke depan untuk berbagai kota di seluruh dunia.
 
 ## ✨ Fitur Utama
 
