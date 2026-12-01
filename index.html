@@ -30,11 +30,11 @@
         <header class="header">
             <div class="container">
                 <a href="#/current-location" class="logo">
-                    <img src="./assets/images/logo.png" width="364" height="58" alt="logo" class="logo" />
+                    <img src="./assets/images/atmos.png" width="88" height="88" alt="logo" class="logo" />
                 </a>
                 <div class="search-view" data-search-view>
                     <div class="search-wrapper">
-                        <input type="search" name="" id="" class="search-field" placeholder="Search for a city or country..." autocomplete="off" data-search-field />
+                        <input type="search" name="search" class="search-field" placeholder="Search for a city or country..." aria-label="Search for a city or country" autocomplete="off" data-search-field />
                         <span class="m-icon leading-icon">search</span>
                         <button class="icon-btn leading-icon has-state" aria-label="close search" data-search-togglers>
                             <span class="m-icon">arrow_back</span>
@@ -44,7 +44,7 @@
                 </div>
 
                 <div class="header-actions">
-                    <button class="icon-btn has-state" aria-label="open search" data data-search-togglers="">
+                    <button class="icon-btn has-state" aria-label="open search" data-search-togglers>
                         <span class="m-icon icon">search</span>
                     </button>
                     <a href="#/current-location" class="btn-primary has-state" data-current-location-btn>
@@ -58,60 +58,64 @@
         <main>
             <article class="container" data-container>
                 <div class="content-left">
-                    <!-- CURRENT WEATHER -->
+                    <!-- CURRENT WEATHER (HERO) -->
                     <section class="section current-weather" aria-label="current-weather" data-current-weather></section>
-                    <!-- CURRENT WEATHER -->
-                    <!-- FORECAST -->
+
+                    <!-- HOURLY FORECAST -->
+                    <section class="section hourly-forecast" aria-label="hourly forecast label" data-hourly-forecast></section>
+
+                    <!-- 5-DAY FORECAST -->
                     <section class="forecast section" aria-label="forecast" data-5-day-forecast></section>
+                </div>
+
+                <div class="content-right">
+                    <!-- LIVE CONDITIONS / CHART -->
+                    <section class="section chart" aria-label="chart" data-chart>
+                        <div class="card chart-card animate-card">
+                            <div class="chart-header">
+                                <h3 class="title-2 chart-title">LIVE CONDITION</h3>
+                                <span class="badge pill-badge">24h Trend</span>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="tempChart"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- HIGHLIGHT -->
+                    <section class="section highlights" aria-labelledby="highlights-label" data-highlights></section>
+
                     <!-- Today's Advice -->
                     <section class="section advice" aria-label="advice" data-advice>
                         <!-- TODAY'S ADVICE CARD -->
                         <div class="card advice-card animate-card">
-                            <h2 class="title-2">Today's Advice</h2>
+                            <h2 class="title-2">TODAY'S ADVICE</h2>
 
                             <ul class="advice-list">
                                 <li class="advice-item">
                                     <span class="m-icon">directions_run</span>
                                     <div>
-                                        <p class="label">Aktivitas Outdoor</p>
-                                        <p class="value" data-advice-activity>Memuat rekomendasi...</p>
+                                        <p class="label">Outdoor Activity</p>
+                                        <p class="value" data-advice-activity>Loading recommendation...</p>
                                     </div>
                                 </li>
 
                                 <li class="advice-item">
                                     <span class="m-icon">checkroom</span>
                                     <div>
-                                        <p class="label">Persiapan</p>
-                                        <p class="value" data-advice-outfit>Memuat rekomendasi...</p>
+                                        <p class="label">Preparation</p>
+                                        <p class="value" data-advice-outfit>Loading recommendation...</p>
                                     </div>
                                 </li>
 
                                 <li class="advice-item">
                                     <span class="m-icon">health_and_safety</span>
                                     <div>
-                                        <p class="label">Kesehatan</p>
-                                        <p class="value" data-advice-health>Memuat rekomendasi...</p>
+                                        <p class="label">Health</p>
+                                        <p class="value" data-advice-health>Loading recommendation...</p>
                                     </div>
                                 </li>
                             </ul>
-                        </div>
-                    </section>
-                </div>
-
-                <div class="content-right">
-                    <!-- HIGHLIGHT -->
-                    <section class="section highlights" aria-labelledby="highlights-label" data-highlights></section>
-
-                    <!-- HOURLY FORECAST -->
-                    <section class="section hourly-forecast" aria-label="hourly forecast label" data-hourly-forecast></section>
-
-                    <!-- CHART -->
-                    <section class="section chart" aria-label="chart" data-chart>
-                        <div class="card chart-card animate-card" style="padding: 20px; margin-top: 16px">
-                            <h3 class="title-2" style="margin-bottom: 12px; color: var(--on-surface-variant)">Tren Suhu 24 Jam</h3>
-                            <div style="position: relative; height: 180px; width: 100%">
-                                <canvas id="tempChart"></canvas>
-                            </div>
                         </div>
                     </section>
 
@@ -120,8 +124,9 @@
                         <p class="body-3">copyright © 2026 Weather-App all rights reserved</p>
                         <p class="body-3">
                             powered by
-                            <a href="https://openweathermap.org/api" title="open weather map api" target="_blank" rel="noopener"></a
-                            ><img src="./assets/images/openweather.png" height="30" loading="lazy" width="150" alt="open weather map api" class="logo" />
+                            <a href="https://openweathermap.org/api" title="open weather map api" target="_blank" rel="noopener">
+                                <img src="./assets/images/openweather.png" height="30" loading="lazy" width="150" alt="open weather map api" class="logo" />
+                            </a>
                         </p>
                     </footer>
                 </div>

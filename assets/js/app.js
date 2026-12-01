@@ -9,6 +9,19 @@ import * as module from "./module.js";
 // Tidak ada innerHTML / penyisipan string HTML mentah di seluruh file ini.
 // ---------------------------------------------------------------------------
 
+const WEATHER_VIDEO_MAP = {
+    Clear: "./assets/videos/weather-bg/clear.mp4",
+    Clouds: "./assets/videos/weather-bg/cloudy.mp4",
+    Rain: "./assets/videos/weather-bg/rainy.mp4",
+    Drizzle: "./assets/videos/weather-bg/rainy.mp4",
+    Thunderstorm: "./assets/videos/weather-bg/stormy.mp4",
+    Snow: "./assets/videos/weather-bg/snowy.mp4",
+    Mist: "./assets/videos/weather-bg/foggy.mp4",
+    Fog: "./assets/videos/weather-bg/foggy.mp4",
+    Haze: "./assets/videos/weather-bg/foggy.mp4",
+    Default: "./assets/videos/weather-bg/default.mp4",
+};
+
 const $ = (tag, options = {}) => {
     const { text, class: className, attrs = {}, children = [] } = options;
     const el = document.createElement(tag);
@@ -131,7 +144,7 @@ const errorContent = document.querySelector("[data-error-content]");
 
 const canvas = document.getElementById("weather-canvas");
 const ctx = canvas.getContext("2d");
-let particles = [];
+
 let weatherAnimationId = null;
 
 const resizeCanvas = () => {
@@ -140,99 +153,6 @@ const resizeCanvas = () => {
 };
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
-
-const renderWeatherEffects = (type) => {
-    if (weatherAnimationId) cancelAnimationFrame(weatherAnimationId);
-    particles = [];
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    if (type === "clear") return; // Layar bersih jika tidak ada efek
-
-    // 1. Tentukan jumlah partikel berdasarkan cuaca
-    let particleCount = 0;
-    if (type === "rain") particleCount = 80;
-    else if (type === "snow") particleCount = 40;
-    else if (type === "clouds")
-        particleCount = 8; // Awan raksasa cukup sedikit
-    else if (type === "sunny") particleCount = 35; // Debu cahaya menyebar
-
-    // 2. Bentuk karakteristik fisik setiap partikel
-    for (let i = 0; i < particleCount; i++) {
-        let p = {
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            opacity: Math.random() * 0.4 + 0.1,
-        };
-
-        if (type === "rain") {
-            p.speedY = Math.random() * 5 + 8;
-            p.speedX = -0.5;
-            p.size = Math.random() * 20 + 20;
-        } else if (type === "snow") {
-            p.speedY = Math.random() * 2 + 1;
-            p.speedX = (Math.random() - 0.5) * 1.5;
-            p.size = Math.random() * 4 + 2;
-        } else if (type === "clouds") {
-            p.speedY = 0; // Awan tidak jatuh
-            p.speedX = Math.random() * 0.5 + 0.1; // Mengambang lambat ke kanan
-            p.size = Math.random() * 200 + 100; // Ukuran Raksasa (Radius 100-300px)
-            p.opacity = Math.random() * 0.03 + 0.01; // Sangat transparan/halus
-        } else if (type === "sunny") {
-            p.speedY = (Math.random() - 0.5) * 0.5; // Mengambang bebas ke segala arah
-            p.speedX = (Math.random() - 0.5) * 0.5;
-            p.size = Math.random() * 3 + 1; // Bulatan debu cahaya kecil
-        }
-        particles.push(p);
-    }
-
-    // 3. Mesin Loop Animasi
-    const draw = () => {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        particles.forEach((p) => {
-            ctx.beginPath();
-
-            // Pewarnaan Partikel
-            if (type === "rain") {
-                ctx.fillStyle = `rgba(135, 206, 250, ${p.opacity})`;
-                ctx.rect(p.x, p.y, 2.5, p.size);
-            } else if (type === "sunny") {
-                ctx.fillStyle = `rgba(255, 223, 0, ${p.opacity})`; // Warna Emas/Kuning Cahaya
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            } else {
-                ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`; // Putih (Salju & Awan)
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            }
-
-            ctx.fill();
-
-            // Pergerakan
-            p.y += p.speedY;
-            p.x += p.speedX;
-
-            // Logika "Ulangi" saat melewati batas layar
-            if (type === "clouds") {
-                if (p.x - p.size > canvas.width) p.x = -p.size; // Masuk lagi dari kiri
-            } else if (type === "sunny") {
-                // Debu cahaya memantul/tembus dari semua sisi
-                if (p.y > canvas.height) p.y = 0;
-                if (p.y < 0) p.y = canvas.height;
-                if (p.x > canvas.width) p.x = 0;
-                if (p.x < 0) p.x = canvas.width;
-            } else {
-                // Hujan & Salju kembali ke atas
-                if (p.y > canvas.height) {
-                    p.y = -25;
-                    p.x = Math.random() * canvas.width;
-                }
-            }
-        });
-
-        weatherAnimationId = requestAnimationFrame(draw);
-    };
-
-    draw();
-};
 
 const triggerWeatherEffects = function (icon) {
     let effectType = "clear";
@@ -246,8 +166,6 @@ const triggerWeatherEffects = function (icon) {
     } else if (icon.includes("13")) {
         effectType = "snow"; // Salju
     }
-
-    renderWeatherEffects(effectType);
 };
 
 const renderTempChart = (hourlyList) => {
@@ -370,64 +288,99 @@ export const updateWeather = function (lat, lon) {
             weather,
             dt: dateUnix,
             sys: { sunrise: sunriseUnix, sunset: sunsetUnix },
-            main: { temp, feels_like, pressure, humidity },
+            main: { temp, temp_max, temp_min, feels_like, pressure, humidity },
             visibility,
             timezone,
         } = currentWeather;
-        const [{ description, icon }] = weather;
+        const [{ main: weatherMain, description, icon }] = weather;
         triggerWeatherEffects(icon);
 
-        const card = $("div", { class: "card card-lg current-weather-card animate-card" });
+        const videoSrc = WEATHER_VIDEO_MAP[weatherMain] || WEATHER_VIDEO_MAP.Default;
 
-        const cardTitle = $("h2", { class: "title-2 card-title", text: "NOW" });
+        // Container Hero Card
+        const card = $("div", {
+            class: "card current-weather-hero animate-card",
+        });
 
-        const wrapper = $("div", { class: "wrapper" });
-        const tempHeading = $("p", { class: "heading" });
-        tempHeading.textContent = `${parseInt(temp)}\u00B0`;
-        const tempSup = document.createElement("sup");
-        tempSup.textContent = "c";
-        tempHeading.append(tempSup);
-        const iconImg = $("img", {
-            class: "weather-icon",
+        // Elemen Video Background (wajib muted + playsinline agar autoplay jalan di Chrome/Safari)
+        const bgVideo = $("video", {
+            class: "hero-bg-video",
             attrs: {
-                src: `./assets/images/weather_icons/${icon}.png`,
-                width: "64",
-                height: "64",
-                alt: description,
-                title: "",
+                src: videoSrc,
+                autoplay: "",
+                loop: "",
+                muted: "",
+                playsinline: "",
             },
         });
-        wrapper.append(tempHeading, iconImg);
+        // Pastikan properti muted terset di DOM property agar tidak diblokir autoplay policy browser
+        bgVideo.muted = true;
 
-        const descriptionP = $("p", { class: "body-3", text: description });
+        const overlay = $("div", { class: "hero-overlay" });
+        const heroContent = $("div", { class: "hero-content" });
 
-        const metaList = $("ul", { class: "meta-list" });
+        // --- SISI KIRI HERO ---
+        const heroLeft = $("div", { class: "hero-left" });
 
-        const metaItem1 = $("li", { class: "meta-item" });
-        const metaIcon1 = $("span", { class: "m-icon", text: "Calendar_today" });
-        const metaText1 = $("p", {
-            class: "title-3 meta-text",
+        // Lokasi + Tanggal
+        const locationRow = $("div", { class: "hero-location" });
+        const locIcon = $("span", { class: "m-icon", text: "location_on" });
+        const locText = $("span", {
+            attrs: { "data-location": "" },
             text: module.getDate(dateUnix, timezone),
         });
-        metaItem1.append(metaIcon1, metaText1);
+        locationRow.append(locIcon, locText);
 
-        const metaItem2 = $("li", { class: "meta-item" });
-        const metaIcon2 = $("span", { class: "m-icon", text: "Location_on" });
-        const metaText2 = $("p", {
-            class: "title-3 meta-text",
-            attrs: { "data-location": "" },
+        // Suhu Utama & Kondisi
+        const tempGroup = $("div", { class: "hero-temp-group" });
+        const tempHeading = $("h1", {
+            class: "hero-temp",
+            text: `${parseInt(temp)}\u00B0`,
         });
-        metaItem2.append(metaIcon2, metaText2);
+        const conditionP = $("p", {
+            class: "hero-condition",
+            text: weatherMain, // Contoh: "Clouds", "Thunderstorm", "Clear"
+        });
+        const subConditionP = $("p", {
+            class: "hero-subcondition",
+            text: `with ${description}`, // Contoh: "with partly cloudy"
+        });
+        tempGroup.append(tempHeading, conditionP, subConditionP);
 
-        metaList.append(metaItem1, metaItem2);
+        // Pil High & Low
+        const hlPills = $("div", { class: "hero-hl-pills" });
+        const highPill = $("span", {
+            class: "hl-pill",
+            attrs: { "data-temp-high": "" },
+            text: `H  ${parseInt(temp_max)}\u00B0`,
+        });
+        const lowPill = $("span", {
+            class: "hl-pill",
+            attrs: { "data-temp-low": "" },
+            text: `L  ${parseInt(temp_min)}\u00B0`,
+        });
+        hlPills.append(highPill, lowPill);
 
-        card.append(cardTitle, wrapper, descriptionP, metaList);
+        heroLeft.append(locationRow, tempGroup, hlPills);
 
+        // --- SISI KANAN HERO (KOTAK GLASS) ---
+        const heroRight = $("div", { class: "hero-right" });
+        const glassNote = $("div", { class: "hero-glass-note" });
+        const noteP = $("p", {
+            text: "With real time data and advanced technology, we provide reliable forecasts for any location around the world.",
+        });
+        glassNote.append(noteP);
+        heroRight.append(glassNote);
+
+        heroContent.append(heroLeft, heroRight);
+        card.append(bgVideo, overlay, heroContent);
+
+        // Update nama kota & negara setelah reverseGeo selesai
         fetchData(
             url.reverseGeo(lat, lon),
             function ([{ name, country }]) {
                 const locationEl = card.querySelector("[data-location]");
-                locationEl.textContent = `${name}, ${country}`;
+                locationEl.textContent = `${name}, ${country} \u2022 ${module.getDate(dateUnix, timezone)}`;
             },
             function (err) {
                 console.error(err);
@@ -542,7 +495,7 @@ export const updateWeather = function (lat, lon) {
                 const visTitle = $("h3", { class: "title-3", text: "Visibility" });
                 const visWrapper = $("div", { class: "wrapper" });
                 const visIcon = $("span", { class: "m-icon", text: "visibility" });
-                const visVal = withSub(`${visibility / 1000}`, "Km");
+                const visVal = withSub(`${visibility / 1000}`, " Km");
                 visWrapper.append(visIcon, visVal);
                 visCard.append(visTitle, visWrapper);
                 highlightsList.append(visCard);
@@ -676,8 +629,8 @@ export const updateWeather = function (lat, lon) {
 
                     li.append(iconWrapper, dateP, dayP);
                     forecastListEl.append(li);
-                    renderTempChart(forecast.list);
                 }
+                renderTempChart(forecast.list);
 
                 currentWeatherSection.appendChild(card);
                 loading.style.display = "none";

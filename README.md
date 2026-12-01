@@ -1,14 +1,18 @@
-# 🌤️ Weather App
+# 🌤️ Atmos — Weather App
 
-Sebuah aplikasi web cuaca modern dan responsif yang menyajikan informasi cuaca secara real-time. Aplikasi ini memanfaatkan **OpenWeatherMap API** untuk menampilkan suhu saat ini, kondisi cuaca, serta prakiraan cuaca per jam dan harian untuk berbagai kota di seluruh dunia.
+![Atmos Weather App Mockup](./assets/images/atmos-mockup.png)
+
+Sebuah aplikasi web cuaca modern dan responsif dengan desain **Glassmorphic Dark Dashboard** yang menyajikan informasi cuaca secara real-time. Aplikasi ini memanfaatkan **OpenWeatherMap API** untuk menampilkan suhu saat ini, kondisi cuaca, grafik tren suhu 24 jam, kualitas udara, serta prakiraan cuaca per jam dan 5 hari ke depan untuk berbagai kota di seluruh dunia.
 
 ## ✨ Fitur Utama
 
 - **🌍 Cuaca Berdasarkan Lokasi Saat Ini**: Mendeteksi lokasi pengguna secara otomatis (menggunakan Geolocation API) untuk menampilkan cuaca lokal.
-- **🔍 Fitur Pencarian**: Pengguna dapat mencari cuaca dan prakiraan cuaca di kota mana pun di seluruh dunia.
-- **📅 Prakiraan Cuaca Lengkap**: Menampilkan prakiraan cuaca per jam untuk hari ini dan prakiraan cuaca untuk 5 hari ke depan.
-- **🌡️ Detail Cuaca Spesifik**: Menampilkan informasi mendetail seperti kelembapan (humidity), tekanan udara, jarak pandang (visibility), serta kecepatan dan arah angin.
-- **📱 Desain Responsif**: Antarmuka pengguna (UI) yang disesuaikan secara dinamis agar terlihat sempurna di perangkat seluler, tablet, maupun desktop.
+- **🔍 Pencarian Kota Global**: Pengguna dapat mencari cuaca dan prakiraan cuaca di kota mana pun di seluruh dunia.
+- **📈 Live Conditions (Grafik 24 Jam)**: Visualisasi tren suhu 24 jam ke depan menggunakan Chart.js.
+- **📅 Prakiraan Cuaca Lengkap**: Menampilkan prakiraan cuaca per jam (`Today At`) dan prakiraan 5 hari ke depan.
+- **🌡️ Today's Highlights & Air Quality**: Menampilkan indeks kualitas udara (`PM`, `SO2`, `NO2`, `O3`), `Sunrise & Sunset`, kelembapan, tekanan udara, jarak pandang, dan `Feels Like`.
+- **💡 Today's Advice**: Rekomendasi otomatis untuk aktivitas outdoor, persiapan, dan kesehatan berdasarkan kondisi cuaca.
+- **📱 Desain Responsif**: Antarmuka glassmorphism yang menyesuaikan secara dinamis di perangkat seluler, tablet, maupun desktop.
 
 ## 🛠️ Teknologi yang Digunakan
 
@@ -25,19 +29,23 @@ Berikut adalah struktur file dan folder dalam proyek ini:
 
 ```text
 Weather-app/
+├── api/
+│   └── weather.js               # Serverless proxy untuk OpenWeatherMap API
 ├── assets/
 │   ├── css/
 │   │   └── style.css            # Styling utama & Glassmorphism design system
 │   ├── font/
 │   │   └── material-symbol-rounded.woff2
 │   ├── images/
+│   │   ├── atmos-mockup.png     # Preview mockup aplikasi
 │   │   └── weather_icons/       # Asset ikon kondisi cuaca SVG/PNG
 │   └── js/
-│       ├── api.js               # Service layer API OpenWeatherMap
+│       ├── api.js               # Service layer API
 │       ├── app.js               # Main Controller & DOM Manipulation
 │       ├── module.js            # Helper utilitas (Konversi tanggal, waktu, unit)
 │       ├── particles.js         # Engine partikel HTML5 Canvas 2D
 │       └── route.js             # Client-side hash routing system
+├── .env.example                 # Template environment variable untuk API Key
 ├── index.html                   # Entry point aplikasi
 ├── favicon.svg                  # Brand favicon
 └── README.md                    # Dokumentasi teknis proyek
